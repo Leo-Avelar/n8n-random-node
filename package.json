@@ -1,0 +1,39 @@
+{
+  "name": "n8n-nodes-random",
+  "version": "1.0.0",
+  "description": "n8n custom node for generating true random numbers using Random.org API",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "author": "Leonardo Avelar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Leo-Avelar/n8n-random-node.git"
+  },
+  "scripts": {
+    "start": "npm i && npm run build && docker compose up -d",
+    "build": "rimraf dist && tsc && gulp build:icons",
+    "dev": "tsc --watch"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/Random/Random.node.js"
+    ]
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-rename": "^2.1.0",
+    "n8n-workflow": "^1.17.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "^1.17.0"
+  }
+}
